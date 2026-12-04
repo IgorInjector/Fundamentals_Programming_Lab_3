@@ -16,7 +16,7 @@ namespace Formanyuk_Lab_3
                 Console.WriteLine("1. Отгадай ответ");
                 Console.WriteLine("2. Об авторе");
                 Console.WriteLine("3. Сортировка массива");
-                Console.WriteLine("110 111. Выход\n");
+                Console.WriteLine("4. Выход\n");
                 vibor = ReadIntNumber("Выбор: ");
 
                 switch (vibor)
@@ -29,6 +29,9 @@ namespace Formanyuk_Lab_3
                         break;
                     case 3:
                         SortSpisok();
+                        break;
+                    case 4:
+                        exit = Exit();
                         break;
                     default:
                         Console.WriteLine("Некорректный ввод\n");
@@ -48,7 +51,7 @@ namespace Formanyuk_Lab_3
         }
         static void PrintSpisok(int[] spisok)
         {
-            if (spisok.Lenght > 10)
+            if (spisok.Length > 10)
             {
                 Console.WriteLine("Массив не может быть выведен на экран, так как длина массива больше 10");
                 return;
@@ -125,7 +128,22 @@ namespace Formanyuk_Lab_3
 
         }
 
-
+        static int[] BubbleSort(int[] spisok)
+        {
+            for (int i = 0; i < spisok.Length - 1; i++)
+            {
+                for (int j = 0; j < spisok.Length - 1 - i; j++)
+                {
+                    if (spisok[j] > spisok[j + 1])
+                    {
+                        int chislo = spisok[j];
+                        spisok[j] = spisok[j + 1];
+                        spisok[j + 1] = chislo;
+                    }
+                }
+            }
+            return spisok;
+        }
         static int[] ShellSort(int[] spisok)
         {
             for (int i = spisok.Length / 2; i > 0; i = i / 2)
